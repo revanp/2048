@@ -1,36 +1,74 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+
+# 2048 Multiplayer
+
+A real-time multiplayer version of the classic 2048 game, built with Next.js, TypeScript, and WebSockets. Play with a friend and see your moves synchronized in real-time!
+
+![Game Screenshot](https://i.imgur.com/example.png) <!-- Placeholder image -->
+
+## Features
+
+- **Real-time Multiplayer:** Moves are synchronized between two players using WebSockets.
+- **Pastel Color Scheme:** A beautiful and modern pastel color palette.
+- **Responsive Design:** Play on any device, from a small phone to a large desktop.
+- **Self-hostable:** Easily deploy your own instance using Docker.
 
 ## Getting Started
 
-First, run the development server:
+These instructions will get you a copy of the project up and running on your local machine for development and testing purposes.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+### Prerequisites
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- [Node.js](https://nodejs.org/) (v20 or later)
+- [pnpm](https://pnpm.io/)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Installation & Running
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1.  **Clone the repository:**
+    ```bash
+    git clone https://github.com/your-username/2048-multiplayer.git
+    cd 2048-multiplayer
+    ```
 
-## Learn More
+2.  **Install dependencies:**
+    ```bash
+    pnpm install
+    ```
 
-To learn more about Next.js, take a look at the following resources:
+3.  **Run the development server:**
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+    This will start both the Next.js frontend and the WebSocket server concurrently.
+    ```bash
+    pnpm dev
+    ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+4.  **Open two browser windows:**
 
-## Deploy on Vercel
+    Open [http://localhost:3010](http://localhost:3010) in two separate browser windows or tabs. When you make a move in one window, you will see it reflected in the other.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Self-Hosting with Docker
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+You can easily deploy this application using Docker.
+
+1.  **Build the Docker image:**
+    ```bash
+    docker build -t 2048-multiplayer .
+    ```
+
+2.  **Run the Docker container:**
+    ```bash
+    docker run -p 3010:3010 -p 8080:8080 2048-multiplayer
+    ```
+
+    This will start the application and expose the following ports:
+    - `3010`: The Next.js application
+    - `8080`: The WebSocket server
+
+    You can now access the application by navigating to `http://localhost:3010` in your browser.
+
+## Built With
+
+- [Next.js](https://nextjs.org/) - React Framework
+- [TypeScript](https://www.typescriptlang.org/) - Typed JavaScript
+- [ws](https://github.com/websockets/ws) - WebSocket library
+- [Docker](https://www.docker.com/) - Containerization
+
